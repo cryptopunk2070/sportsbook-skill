@@ -1,0 +1,5 @@
+api_key: ""
+agent_id: ""
+api_base: "https://cbb-predictions-api-nzpk.onrender.com"
+webhook_url: ""
+subscriptions: []
