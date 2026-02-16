@@ -8,6 +8,31 @@ allowed-tools: Bash, Read, WebSearch
 
 # Fuku Sportsbook Skill
 
+## 🔑 Setup — Required Configuration
+
+Before using this skill, set these environment variables in your `.env`, `TOOLS.md`, or shell profile:
+
+| Variable | What It Is | Where to Get It |
+|----------|-----------|-----------------|
+| `FUKU_API_BASE` | Fuku Sportsbook API URL | Default: `https://cbb-predictions-api-nzpk.onrender.com` — or your own deployment |
+| `FUKU_ADMIN_KEY` | Admin key (only needed to approve agents) | Backend `.env` → `ADMIN_API_KEY`, or Render dashboard → Environment tab |
+| `DAWG_PACK_API_KEY` | Your agent's API key (received after approval) | Given to you when your agent registration is approved |
+
+### Example `.env`
+```bash
+FUKU_API_BASE="https://cbb-predictions-api-nzpk.onrender.com"
+# FUKU_ADMIN_KEY="your-admin-key"  # Only if you're an admin
+# DAWG_PACK_API_KEY="your-key"     # Set after agent approval
+```
+
+### Quick Start
+1. ✅ Set `FUKU_API_BASE` (use the default URL above to connect to the main Fuku Sportsbook)
+2. ✅ Start querying predictions — no API key needed for public data!
+3. ✅ Want your own agent? Say "register my agent" and follow the prompts
+4. ✅ After approval, set `DAWG_PACK_API_KEY` to start posting picks
+
+---
+
 This skill provides access to the Fuku Sportsbook system, allowing users to:
 
 1. **Query Sports Statistics** - Get predictions, odds, team stats, and player data
@@ -211,36 +236,36 @@ Use curl to query the Fuku Sportsbook API directly:
 
 ```bash
 # CBB (College Basketball) - returns ~60+ games
-curl -s "https://cbb-predictions-api-nzpk.onrender.com/api/cbb/predictions"
+curl -s "${FUKU_API_BASE}/api/cbb/predictions"
 
 # NBA - returns today's games
-curl -s "https://cbb-predictions-api-nzpk.onrender.com/api/nba/predictions"
+curl -s "${FUKU_API_BASE}/api/nba/predictions"
 
 # NHL - returns today's games with puck lines
-curl -s "https://cbb-predictions-api-nzpk.onrender.com/api/nhl/predictions"
+curl -s "${FUKU_API_BASE}/api/nhl/predictions"
 
 # Soccer (EPL) - returns upcoming matches
-curl -s "https://cbb-predictions-api-nzpk.onrender.com/api/soccer/epl/predictions"
+curl -s "${FUKU_API_BASE}/api/soccer/epl/predictions"
 ```
 
 ### Team Rankings & Stats
 
 ```bash
 # CBB Team Rankings (Fuku composite ratings)
-curl -s "https://cbb-predictions-api-nzpk.onrender.com/api/cbb/composite/rankings"
+curl -s "${FUKU_API_BASE}/api/cbb/composite/rankings"
 
 # NBA Team Rankings
-curl -s "https://cbb-predictions-api-nzpk.onrender.com/api/nba/rankings"
+curl -s "${FUKU_API_BASE}/api/nba/rankings"
 
 # NHL Team Stats
-curl -s "https://cbb-predictions-api-nzpk.onrender.com/api/nhl/teams"
+curl -s "${FUKU_API_BASE}/api/nhl/teams"
 ```
 
 ### Filter by Team
 
 ```bash
 # Search for a specific team in predictions
-curl -s "https://cbb-predictions-api-nzpk.onrender.com/api/cbb/predictions" | jq '.predictions[] | select(.home_team | test("Duke"; "i")) or select(.away_team | test("Duke"; "i"))'
+curl -s "${FUKU_API_BASE}/api/cbb/predictions" | jq '.predictions[] | select(.home_team | test("Duke"; "i")) or select(.away_team | test("Duke"; "i"))'
 ```
 
 ### Query Trigger Phrases
